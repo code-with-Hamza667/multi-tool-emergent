@@ -1,48 +1,101 @@
-/* Tool-specific styles for Image to Text */
-/* Using shared-styles.css for main styling */
+/* 
+ * Image to Text Specific Styles - Smallpdf Inspired
+ * Uses shared-styles.css for consistent design
+ * Only tool-specific customizations here
+ */
 
-/* Ensure upload area is clickable */
-.upload-area {
-  cursor: pointer !important;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-}
-
-/* OCR Result display */
-#result {
-  background: var(--glass-bg);
-  color: var(--card-text);
-  padding: var(--spacing-lg);
+/* Output Text Area */
+#output-text {
+  width: 100%;
+  min-height: 200px;
+  padding: var(--spacing-md);
+  border: 2px solid var(--card-border);
   border-radius: var(--border-radius-md);
-  font-family: 'Courier New', monospace;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  min-height: 100px;
-  max-height: 400px;
-  overflow-y: auto;
-  border: 1px solid var(--glass-border);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: all 0.3s ease;
+  margin-bottom: var(--spacing-md);
 }
 
-/* Action buttons container */
-.actions {
-  display: flex;
-  gap: var(--spacing-sm);
-  justify-content: center;
-  margin-top: var(--spacing-md);
-  flex-wrap: wrap;
+#output-text:focus {
+  outline: none;
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
-/* Responsive actions for mobile */
-@media (max-width: 480px) {
-  .actions {
-    flex-direction: column;
-    align-items: center;
+/* Copy Button */
+.copy-btn {
+  background: var(--primary-blue);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
+}
+
+.copy-btn:hover {
+  background: var(--primary-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Processing Status */
+.processing {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--primary-blue);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  color: var(--text);
+  margin: var(--spacing-md) 0;
+}
+
+/* Results Container */
+.results-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.results-container h3 {
+  color: var(--text);
+  margin-bottom: var(--spacing-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #output-text {
+    min-height: 150px;
+    font-size: 0.9rem;
   }
   
-  .actions .btn {
+  .copy-btn {
     width: 100%;
-    max-width: 200px;
+    padding: var(--spacing-md);
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #output-text {
+    min-height: 120px;
+    padding: var(--spacing-sm);
+  }
+  
+  .results-container {
+    padding: var(--spacing-md);
   }
 }

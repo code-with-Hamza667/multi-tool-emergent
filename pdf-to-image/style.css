@@ -1,28 +1,158 @@
-/* Tool-specific styles for PDF to Image */
-/* Using shared-styles.css for main styling */
+/* 
+ * PDF to Image Specific Styles - Smallpdf Inspired
+ * Uses shared-styles.css for consistent design
+ * Only tool-specific customizations here
+ */
 
-/* Ensure upload area is clickable */
-.upload-area {
-  cursor: pointer !important;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
+/* Format Selection */
+.format-selection {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-lg);
 }
 
-/* Override canvas styling for images */
-canvas {
-  display: block;
-  margin: 25px auto 10px auto;
-  border: 2px solid var(--glass-border);
+.format-option {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--card-border);
   border-radius: var(--border-radius-md);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-medium);
+}
+
+.format-option:hover {
+  border-color: var(--primary-red);
+  background: #fef2f2;
+}
+
+.format-option.selected {
+  border-color: var(--primary-red);
+  background: var(--primary-red);
+  color: white;
+}
+
+/* PDF Preview */
+.pdf-preview {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+  text-align: center;
+}
+
+.pdf-info {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Page Controls */
+.page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+  flex-wrap: wrap;
+}
+
+.page-nav-btn {
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+  transition: all 0.2s ease;
+}
+
+.page-nav-btn:hover:not(:disabled) {
+  background: var(--primary-blue-hover);
+  transform: translateY(-1px);
+}
+
+.page-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-info {
+  color: var(--text);
+  font-weight: var(--font-weight-medium);
+  font-size: 0.9rem;
+}
+
+/* Canvas Styling */
+canvas {
   max-width: 100%;
   height: auto;
-  box-shadow: var(--shadow-lg);
-  transition: transform 0.3s ease;
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  background: white;
 }
 
-canvas:hover {
-  transform: scale(1.02);
-  box-shadow: var(--shadow-xl);
+/* Download All Button */
+.download-all-btn {
+  background: var(--success-green);
+  color: white;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-md);
+  margin-top: var(--spacing-lg);
+}
+
+.download-all-btn:hover {
+  background: var(--success-green-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .format-selection {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .format-option {
+    width: 100%;
+    max-width: 200px;
+    text-align: center;
+  }
+  
+  .page-controls {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .pdf-preview {
+    padding: var(--spacing-md);
+  }
+  
+  .page-nav-btn {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.9rem;
+  }
+  
+  .download-all-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+  }
 }
