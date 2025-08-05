@@ -1,156 +1,206 @@
-/* Tool-specific styles for PDF to Word */
-/* Using shared-styles.css for main styling */
+/* 
+ * PDF to Word Specific Styles - Smallpdf Inspired
+ * Uses shared-styles.css for consistent design
+ * Only tool-specific customizations here
+ */
 
-/* Ensure upload area is clickable */
-.upload-area {
-  cursor: pointer !important;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-}
-
-/* Preview area styling */
-.preview-area {
-  margin-bottom: var(--spacing-xl);
-}
-
-#preview-content {
+/* Conversion Progress */
+.conversion-progress {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
   text-align: center;
 }
 
-#preview-content canvas {
-  display: block;
-  margin: 0 auto;
-  border: 2px solid var(--glass-border);
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 120px;
+}
+
+.step-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--card-border);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-xs);
+  transition: all 0.3s ease;
+}
+
+.step.active .step-number {
+  background: var(--primary-red);
+  color: white;
+}
+
+.step.completed .step-number {
+  background: var(--success-green);
+  color: white;
+}
+
+.step-label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.step.active .step-label,
+.step.completed .step-label {
+  color: var(--text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* PDF Preview */
+.pdf-info {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
   border-radius: var(--border-radius-md);
-  max-width: 100%;
-  height: auto;
+  padding: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+}
+
+.pdf-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.pdf-detail {
+  text-align: center;
+}
+
+.pdf-detail-label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-xs);
+}
+
+.pdf-detail-value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+/* Conversion Options */
+.conversion-settings {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+}
+
+.setting-item {
+  margin-bottom: var(--spacing-md);
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-item label {
+  display: block;
+  color: var(--text);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-xs);
+}
+
+.setting-item input[type="checkbox"] {
+  margin-right: var(--spacing-xs);
+  accent-color: var(--primary-red);
+}
+
+/* Results Section */
+.conversion-result {
+  background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--success-green);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+  margin-top: var(--spacing-lg);
+}
+
+.result-success {
+  color: var(--success-green);
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-md);
+}
+
+.download-word-btn {
+  background: var(--primary-blue);
+  color: white;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.download-word-btn:hover {
+  background: var(--primary-blue-hover);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
 
-/* Result content styling */
-#result-content {
-  background: var(--glass-bg);
-  color: var(--card-text);
-  padding: var(--spacing-lg);
-  border-radius: var(--border-radius-md);
-  font-family: 'Courier New', monospace;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  min-height: 200px;
-  max-height: 500px;
-  overflow-y: auto;
-  border: 1px solid var(--glass-border);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-#result-content pre {
-  margin: 0;
-  font-family: inherit;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-}
-
-/* Action buttons container */
-.actions {
-  display: flex;
-  gap: var(--spacing-sm);
-  justify-content: center;
-  margin-top: var(--spacing-md);
-  flex-wrap: wrap;
-}
-
-/* Responsive design for tablets */
+/* Responsive Design */
 @media (max-width: 768px) {
-  .preview-area {
-    margin-bottom: var(--spacing-lg);
-  }
-  
-  #preview-content canvas {
-    max-width: 90%;
-  }
-  
-  #result-content {
-    padding: var(--spacing-md);
-    font-size: 13px;
-    max-height: 400px;
-  }
-  
-  .actions {
-    gap: var(--spacing-xs);
-  }
-}
-
-/* Responsive design for mobile phones */
-@media (max-width: 480px) {
-  .preview-area {
-    margin-bottom: var(--spacing-md);
-  }
-  
-  #preview-content canvas {
-    max-width: 100%;
-    border-width: 1px;
-  }
-  
-  #result-content {
-    padding: var(--spacing-sm);
-    font-size: 12px;
-    line-height: 1.4;
-    max-height: 300px;
-    min-height: 150px;
-  }
-  
-  .actions {
+  .progress-steps {
     flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-md);
   }
   
-  .actions .btn {
+  .step {
+    flex-direction: row;
     width: 100%;
-    max-width: 250px;
-    padding: var(--spacing-sm) var(--spacing-md);
-    font-size: 14px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  
+  .step-number {
+    margin-right: var(--spacing-sm);
+    margin-bottom: 0;
+  }
+  
+  .pdf-details {
+    grid-template-columns: 1fr;
+    text-align: left;
   }
 }
 
-/* Extra small phones */
-@media (max-width: 360px) {
-  #preview-content canvas {
-    border-radius: var(--border-radius-sm);
+@media (max-width: 480px) {
+  .conversion-progress,
+  .conversion-settings,
+  .conversion-result {
+    padding: var(--spacing-md);
   }
   
-  #result-content {
-    padding: var(--spacing-xs);
-    font-size: 11px;
-    max-height: 250px;
-  }
-  
-  .actions .btn {
-    max-width: 200px;
-    font-size: 13px;
-  }
-}
-
-/* Landscape orientation on mobile */
-@media (max-height: 500px) and (orientation: landscape) {
-  .preview-area {
-    margin-bottom: var(--spacing-sm);
-  }
-  
-  #preview-content canvas {
-    max-height: 150px;
-    width: auto;
-  }
-  
-  #result-content {
-    max-height: 200px;
-    min-height: 100px;
-  }
-  
-  .actions {
-    margin-top: var(--spacing-sm);
+  .download-word-btn {
+    width: 100%;
+    padding: var(--spacing-md);
   }
 }
