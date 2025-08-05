@@ -19,7 +19,7 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 if __name__ == "__main__":
-    PORT = 8080
+    PORT = 8090
     os.chdir("/app")
     
     with socketserver.TCPServer(("0.0.0.0", PORT), CustomHandler) as httpd:
