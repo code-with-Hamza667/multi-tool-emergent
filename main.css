@@ -10,15 +10,16 @@ html {
 }
 
 body {
-  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  transition: background 0.4s ease, color 0.4s ease;
+  transition: background 0.3s ease, color 0.3s ease;
   padding-top: 80px;
-  line-height: 1.7;
+  line-height: 1.6;
   font-size: 16px;
   font-weight: 400;
   letter-spacing: -0.01em;
+  min-height: 100vh;
 }
 
 /* Clean Design System Variables - Smallpdf Inspired */
