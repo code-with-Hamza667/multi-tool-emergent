@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to Text</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared-styles.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="../index.html" class="nav-back">⬅️ Back</a>
+  <div class="container">
+    <h1>Image to Text</h1>
+    
+    <div class="upload-area" id="upload-area">
+      <p>📤 Drag & Drop images here<br>or click to upload</p>
+      <input type="file" id="file-input" accept="image/*" hidden />
+    </div>
+    
+    <button id="extractBtn" class="btn btn-block" style="display: none;">Extract Text</button>
+    
+    <div id="output" class="output-area" style="display: none;">
+      <h3>Recognized Text:</h3>
+      <div class="card">
+        <pre id="result"></pre>
+      </div>
+      <div class="actions">
+        <button onclick="copyText()" class="btn btn-secondary">Copy Text</button>
+        <button onclick="saveAsText()" class="btn btn-success">Save as .txt</button>
+      </div>
+    </div>
+    
+    <div class="card card-warning" style="text-align: center;">
+      <p>👋 <strong>Hey there!</strong><br>
+      Upload an image with text and extract it using OCR technology. This tool works 100% offline — no file uploads to any server.<br><br>
+      Thanks a lot for visiting! 😊<br>
+      — From <strong>Hamza Khatri</strong></p>
+    </div>
+    
+    <footer class="tool-footer">
+      <h3>Need Help?</h3>
+      <p>Facing any issues with this tool? I'm just a message away!</p>
+      <a href="https://github.com/code-with-Hamza667" target="_blank" class="github-link">
+        📧 Contact on GitHub
+      </a>
+    </footer>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

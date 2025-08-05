@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Image</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared-styles.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+<body>
+  <a href="../index.html" class="nav-back">⬅️ Back</a>
+  <div class="container">
+    <h1>PDF to Image</h1>
+    
+    <div class="upload-area" id="upload-area">
+      <p>📤 Drag & Drop PDF files here<br>or click to upload</p>
+      <input type="file" id="file-input" accept="application/pdf" hidden />
+    </div>
+    
+    <div id="output" class="output-area"></div>
+    
+    <div class="card card-warning" style="text-align: center;">
+      <p>👋 Hey there!<br>
+      Upload a valid PDF file to convert pages into images. The tool works fully offline in your browser — no file ever leaves your device.<br><br>
+      Thanks a lot for visiting! 😊<br>
+      — From <strong>Hamza Khatri</strong></p>
+    </div>
+    
+    <footer class="tool-footer">
+      <h3>Need Help?</h3>
+      <p>Facing any issues with this tool? I'm just a message away!</p>
+      <a href="https://github.com/code-with-Hamza667" target="_blank" class="github-link">
+        📧 Contact on GitHub
+      </a>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

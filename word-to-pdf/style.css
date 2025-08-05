@@ -1,0 +1,126 @@
+/* Tool-specific styles for Word to PDF */
+/* Using shared-styles.css for main styling */
+
+/* Ensure upload area is clickable */
+.upload-area {
+  cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Preview area styling */
+.preview-area {
+  margin-bottom: var(--spacing-xl);
+}
+
+#preview-content {
+  background: white;
+  color: #333;
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  font-family: 'Times New Roman', serif;
+  line-height: 1.6;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  font-size: 16px;
+  text-align: left;
+}
+
+#preview-content h1,
+#preview-content h2,
+#preview-content h3,
+#preview-content h4,
+#preview-content h5,
+#preview-content h6 {
+  color: #333;
+  margin-bottom: var(--spacing-sm);
+}
+
+#preview-content p {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Action buttons container */
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* Responsive design for tablets */
+@media (max-width: 768px) {
+  .preview-area {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  #preview-content {
+    padding: var(--spacing-md);
+    font-size: 14px;
+    max-height: 300px;
+  }
+  
+  .actions {
+    gap: var(--spacing-xs);
+  }
+}
+
+/* Responsive design for mobile phones */
+@media (max-width: 480px) {
+  .preview-area {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  #preview-content {
+    padding: var(--spacing-sm);
+    font-size: 13px;
+    line-height: 1.4;
+    max-height: 250px;
+  }
+  
+  .actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+  
+  .actions .btn {
+    width: 100%;
+    max-width: 250px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 14px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 360px) {
+  #preview-content {
+    padding: var(--spacing-xs);
+    font-size: 12px;
+    max-height: 200px;
+  }
+  
+  .actions .btn {
+    max-width: 200px;
+    font-size: 13px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .preview-area {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  #preview-content {
+    max-height: 150px;
+  }
+  
+  .actions {
+    margin-top: var(--spacing-sm);
+  }
+}

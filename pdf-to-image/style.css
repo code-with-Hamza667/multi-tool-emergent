@@ -1,0 +1,28 @@
+/* Tool-specific styles for PDF to Image */
+/* Using shared-styles.css for main styling */
+
+/* Ensure upload area is clickable */
+.upload-area {
+  cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Override canvas styling for images */
+canvas {
+  display: block;
+  margin: 25px auto 10px auto;
+  border: 2px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  max-width: 100%;
+  height: auto;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s ease;
+}
+
+canvas:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-xl);
+}

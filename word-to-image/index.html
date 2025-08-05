@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word to Image</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared-styles.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <a href="../index.html" class="nav-back">⬅️ Back</a>
+  <div class="container">
+    <h1>Word to Image</h1>
+    
+    <div class="upload-area" id="upload-area">
+      <p>📤 Drag & Drop Word files here<br>or click to upload</p>
+      <input type="file" id="file-input" accept=".docx" hidden />
+    </div>
+    
+    <button id="convertBtn" class="btn btn-block" style="display: none;">Convert to Image</button>
+    
+    <div id="docPreview" class="preview-area" style="display: none;">
+      <h3>Document Preview:</h3>
+      <div class="card">
+        <div id="preview-content"></div>
+      </div>
+    </div>
+    
+    <div id="output" class="output-area" style="display: none;">
+      <h3>Generated Image:</h3>
+      <div class="card">
+        <div id="resultImg"></div>
+        <div class="actions">
+          <a id="downloadLink" class="btn btn-success" style="display: none;">Download Image</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card card-warning" style="text-align: center;">
+      <p>👋 <strong>Hey there!</strong><br>
+      Upload a valid Word document (.docx only) to convert it into high-quality images. <strong>Note: .doc files are not supported.</strong> This tool works 100% offline — no file uploads to any server.<br><br>
+      Thanks a lot for visiting! 😊<br>
+      — From <strong>Hamza Khatri</strong></p>
+    </div>
+    
+    <footer class="tool-footer">
+      <h3>Need Help?</h3>
+      <p>Facing any issues with this tool? I'm just a message away!</p>
+      <a href="https://github.com/code-with-Hamza667" target="_blank" class="github-link">
+        📧 Contact on GitHub
+      </a>
+    </footer>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Tool-specific styles for Image to Text */
+/* Using shared-styles.css for main styling */
+
+/* Ensure upload area is clickable */
+.upload-area {
+  cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* OCR Result display */
+#result {
+  background: var(--glass-bg);
+  color: var(--card-text);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  min-height: 100px;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+}
+
+/* Action buttons container */
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* Responsive actions for mobile */
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .actions .btn {
+    width: 100%;
+    max-width: 200px;
+  }
+}

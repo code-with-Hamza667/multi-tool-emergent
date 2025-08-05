@@ -1,0 +1,156 @@
+/* Tool-specific styles for PDF to Word */
+/* Using shared-styles.css for main styling */
+
+/* Ensure upload area is clickable */
+.upload-area {
+  cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Preview area styling */
+.preview-area {
+  margin-bottom: var(--spacing-xl);
+}
+
+#preview-content {
+  text-align: center;
+}
+
+#preview-content canvas {
+  display: block;
+  margin: 0 auto;
+  border: 2px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  max-width: 100%;
+  height: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Result content styling */
+#result-content {
+  background: var(--glass-bg);
+  color: var(--card-text);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  min-height: 200px;
+  max-height: 500px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#result-content pre {
+  margin: 0;
+  font-family: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Action buttons container */
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* Responsive design for tablets */
+@media (max-width: 768px) {
+  .preview-area {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  #preview-content canvas {
+    max-width: 90%;
+  }
+  
+  #result-content {
+    padding: var(--spacing-md);
+    font-size: 13px;
+    max-height: 400px;
+  }
+  
+  .actions {
+    gap: var(--spacing-xs);
+  }
+}
+
+/* Responsive design for mobile phones */
+@media (max-width: 480px) {
+  .preview-area {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  #preview-content canvas {
+    max-width: 100%;
+    border-width: 1px;
+  }
+  
+  #result-content {
+    padding: var(--spacing-sm);
+    font-size: 12px;
+    line-height: 1.4;
+    max-height: 300px;
+    min-height: 150px;
+  }
+  
+  .actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+  
+  .actions .btn {
+    width: 100%;
+    max-width: 250px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 14px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 360px) {
+  #preview-content canvas {
+    border-radius: var(--border-radius-sm);
+  }
+  
+  #result-content {
+    padding: var(--spacing-xs);
+    font-size: 11px;
+    max-height: 250px;
+  }
+  
+  .actions .btn {
+    max-width: 200px;
+    font-size: 13px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .preview-area {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  #preview-content canvas {
+    max-height: 150px;
+    width: auto;
+  }
+  
+  #result-content {
+    max-height: 200px;
+    min-height: 100px;
+  }
+  
+  .actions {
+    margin-top: var(--spacing-sm);
+  }
+}
